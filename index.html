@@ -1,445 +1,154 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deva - Modern QR Menü</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        /* ==================================================
-           1. RENK PALETİ 
-           ================================================== */
-        :root {
-            --yazi-renk: #f5f5f5; 
-            --vurgu-renk: #e60000; 
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Deva Lahmacun · Menü</title>
+<link rel="icon" href="DevaLogo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Sade QR menü: beyaz zemin, büyük ürün fotoğrafları, Deva kırmızısı. */
+:root{color-scheme:light;--bg:#fff;--soft:#f5f1ed;--line:#ece6e0;--ink:#1c1514;--mute:#857873;--red:#c8161d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0}
+img{display:block}
+button{font:inherit;color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-        html { scroll-behavior: smooth; }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-image: 
-                linear-gradient(rgba(15, 15, 15, 0.88), rgba(5, 5, 5, 0.95)), 
-                url('https://cdn.yemek.com/mnresize/1250/833/uploads/2020/04/lahmacun-yeni-one-cikan.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed; 
-            color: var(--yazi-renk);
-            min-height: 100vh;
-        }
+.head{text-align:center;padding:26px 16px 14px}
+.head img{width:76px;height:76px;border-radius:50%;margin:0 auto 10px;box-shadow:0 6px 20px -8px rgba(0,0,0,.35)}
+.head h1{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:.01em}
+.head p{margin:6px 0 0;font-size:13px;color:var(--mute)}
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #0a0a0a; }
-        ::-webkit-scrollbar-thumb { background: var(--vurgu-renk); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #b30000; }
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 16px;max-width:960px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mute);text-decoration:none;transition:background .2s,color .2s}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff}
 
-        /* ==================================================
-           AÇILIŞ EKRANI (SPLASH SCREEN)
-           ================================================== */
-        #splash-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background: #0a0a0a; z-index: 9999; display: flex;
-            flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
+.cat{padding-top:30px}
+.cat-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.cat-h h2{font:600 24px/1.1 Fraunces,Georgia,serif}
+.cat-h span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.ph{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--soft)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.card h3{font-size:15px;font-weight:700;margin-top:9px;line-height:1.25}
+.card p{margin:2px 0 0;font-size:12.5px;color:var(--mute)}
+.card .pr{display:block;margin-top:3px;font-weight:800;color:var(--red);white-space:nowrap}
+.ikram{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:13px;color:var(--mute)}
+.ikram b{color:var(--ink);margin-right:2px}
+.ikram span{padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600}
+.foot{text-align:center;padding:40px 0 calc(30px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute)}
+.foot a{color:var(--ink);font-weight:700;text-decoration:none}
 
-        .splash-logo { width: 130px; border-radius: 50%; animation: pulse 1.5s infinite; }
-
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230,0,0,0.4); }
-            70% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(230,0,0,0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230,0,0,0); }
-        }
-
-        /* ==================================================
-           2. HEADER
-           ================================================== */
-        .glass-header {
-            position: sticky; top: 0; z-index: 1000; display: flex;
-            align-items: center; justify-content: center; gap: 12px; 
-            padding: 12px 20px; background: rgba(15, 15, 15, 0.85);
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .logo { 
-            height: 48px; width: 48px; object-fit: cover;
-            border-radius: 50%; box-shadow: 0 0 12px rgba(230, 0, 0, 0.5); 
-            border: 2px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        .brand-name { 
-            font-family: 'Dancing Script', cursive; font-size: 2.2rem; font-weight: 700; 
-            background: linear-gradient(45deg, #ff4d4d, #b30000);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            letter-spacing: 1px; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); margin-bottom: 5px;
-        }
-
-        /* ==================================================
-           3. KATEGORİ SEKMELERİ
-           ================================================== */
-        .tab-container {
-            display: flex; overflow-x: auto; gap: 12px; padding: 15px 20px;
-            background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(10px);
-            position: sticky; top: 75px; z-index: 999; scrollbar-width: none; 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .tab-container::-webkit-scrollbar { display: none; }
-
-        .tab-btn {
-            background: rgba(40, 40, 40, 0.7); border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--yazi-renk); padding: 10px 20px; border-radius: 25px; 
-            font-size: 0.95rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-            transition: all 0.3s ease; flex-shrink: 0;
-        }
-
-        .tab-btn.active {
-            background: var(--vurgu-renk); color: #fff; border-color: var(--vurgu-renk);
-            box-shadow: 0 4px 15px rgba(230, 0, 0, 0.4); 
-        }
-
-        /* ==================================================
-           4. İÇERİK ALANLARI VE RESİMLER
-           ================================================== */
-        .menu-container { max-width: 650px; margin: 0 auto; padding: 20px 20px 80px 20px; }
-        .tab-content { display: none; }
-
-        .menu-item {
-            background: rgba(30, 30, 30, 0.5); border: 1px solid rgba(255, 255, 255, 0.05);
-            border-left: 4px solid var(--vurgu-renk); border-radius: 12px;
-            padding: 12px; margin-bottom: 16px; display: flex; justify-content: space-between;
-            align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0;
-            transform: translateY(20px); animation: fadeUp 0.5s forwards; cursor: pointer; 
-        }
-
-        .item-img {
-            width: 75px; height: 75px; object-fit: cover; border-radius: 10px; margin-right: 15px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.4); flex-shrink: 0; 
-            border: 1px solid rgba(255, 255, 255, 0.1); background-color: rgba(0,0,0,0.5);
-            color: transparent; 
-        }
-
-        .item-info { flex-grow: 1; padding-right: 10px; }
-        .item-info h3 { margin: 0; font-size: 1.1rem; font-weight: 700; text-transform: capitalize; }
-        .item-info p { margin: 5px 0 0 0; font-size: 0.85rem; color: #ccc; } 
-
-        .item-price {
-            font-size: 1.1rem; font-weight: 800; color: #ffffff; white-space: nowrap;
-            background: rgba(230, 0, 0, 0.15); padding: 8px 12px; border-radius: 8px;
-            border: 1px solid rgba(230, 0, 0, 0.4); text-align: center;
-        }
-
-        /* ==================================================
-           5. İKRAMLAR 
-           ================================================== */
-        .ikram-title {
-            font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--yazi-renk);
-            text-align: center; margin: 30px 0 20px 0; font-weight: 700;
-            text-shadow: 0 0 15px rgba(230, 0, 0, 0.4); opacity: 0; animation: fadeUp 0.5s forwards;
-        }
-
-        .ikram-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
-        .ikram-badge {
-            background: rgba(30, 30, 30, 0.5); border: 1px solid rgba(230, 0, 0, 0.3);
-            border-radius: 20px; padding: 8px 16px; font-size: 0.95rem; font-weight: 600;
-            display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            opacity: 0; transform: translateY(15px); animation: fadeUp 0.5s forwards;
-        }
-        .ikram-badge::before { content: '✦'; color: var(--vurgu-renk); font-size: 1.1rem; }
-
-        /* ==================================================
-           6. RIPPLE VE GELİŞTİRİCİ İMZASI (LOGOLU)
-           ================================================== */
-        .ripple-element { position: relative; overflow: hidden; }
-        .ripple {
-            position: absolute; border-radius: 50%; transform: scale(0);
-            animation: ripple-animation 0.6s linear; background-color: rgba(230, 0, 0, 0.4); pointer-events: none;
-        }
-        @keyframes ripple-animation { to { transform: scale(4); opacity: 0; } }
-
-        /* Güncellenen İmza Alanı */
-        .developer-signature {
-            position: fixed; 
-            bottom: 15px; 
-            right: 15px; 
-            background: rgba(15, 15, 15, 0.5);
-            backdrop-filter: blur(8px); 
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.05); 
-            padding: 8px 12px; 
-            border-radius: 12px;
-            z-index: 1000; 
-            text-decoration: none; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-        
-        .developer-signature img { 
-            width: 80px; /* Logonun büyüklüğünü buradan ayarlayabilirsin */
-            height: auto;
-            opacity: 0.7; /* Hafif transparan başlar */
-            transition: opacity 0.3s ease;
-        }
-
-        .developer-signature:hover {
-            background: rgba(30, 30, 30, 0.9);
-            border-color: rgba(230, 0, 0, 0.3);
-            transform: translateY(-2px); 
-            box-shadow: 0 4px 15px rgba(230, 0, 0, 0.3);
-        }
-        
-        .developer-signature:hover img {
-            opacity: 1; /* Üzerine gelince logo netleşir */
-        }
-        
-        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    </style>
+dialog{border:0;padding:0;margin:auto auto 0;width:min(480px,100%);background:#fff;color:var(--ink);border-radius:22px 22px 0 0;overflow:hidden}
+dialog::backdrop{background:rgba(20,12,10,.55)}
+dialog[open]{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+dialog .big{width:100%;aspect-ratio:1;max-height:62vh;object-fit:cover;background:var(--soft)}
+dialog .in{padding:18px 20px 0}
+dialog h3{font:600 24px/1.15 Fraunces,Georgia,serif}
+dialog p{margin:4px 0 0;color:var(--mute);font-size:14px}
+dialog .pr{display:block;margin-top:6px;font-size:20px;font-weight:800;color:var(--red)}
+dialog .x{display:block;width:calc(100% - 40px);margin:16px 20px calc(20px + env(safe-area-inset-bottom));min-height:46px;border:0;border-radius:12px;background:var(--soft);font-weight:700;cursor:pointer}
+@media (min-width:600px){dialog{margin:auto;border-radius:22px}}
+</style>
 </head>
 <body>
+<header class="head">
+  <img src="DevaLogo.jpg" alt="Deva Lahmacun logosu">
+  <h1>Deva Lahmacun</h1>
+  <p>Menü</p>
+</header>
+<div class="bar"><nav class="chips" id="chips" aria-label="Kategoriler"></nav></div>
 
-    <!-- AÇILIŞ (SPLASH) EKRANI -->
-    <div id="splash-screen">
-        <img src="DevaLogo.jpg" alt="Deva Logo" class="splash-logo">
-    </div>
+<main class="wrap" id="menu"></main>
 
-    <!-- ÜST BİLGİ & LOGO -->
-    <header class="glass-header">
-        <img src="DevaLogo.jpg" alt="Deva Logo" class="logo">
-        <span class="brand-name">Deva</span>
-    </header>
+<footer class="foot">Developed by <a href="https://www.instagram.com/atakanndemir29/" target="_blank" rel="noopener">Katana</a></footer>
 
-    <!-- KATEGORİ SEKMELERİ -->
-    <div class="tab-container">
-        <button class="tab-btn active ripple-element" onclick="kategoriAc(event, 'Firin')">Taş Fırından</button>
-        <button class="tab-btn ripple-element" onclick="kategoriAc(event, 'Kebap')">Kebap & Izgaralar</button>
-        <button class="tab-btn ripple-element" onclick="kategoriAc(event, 'Tavuk')">Tavuk Çeşitleri</button>
-        <button class="tab-btn ripple-element" onclick="kategoriAc(event, 'Tatli')">Tatlılar</button>
-        <button class="tab-btn ripple-element" onclick="kategoriAc(event, 'Icecek')">İçecekler</button>
-    </div>
+<dialog id="dlg" aria-labelledby="d-name">
+  <img class="big" id="d-img" alt="">
+  <div class="in"><h3 id="d-name"></h3><p id="d-desc"></p><span class="pr" id="d-pr"></span></div>
+  <button class="x" id="d-x">Kapat</button>
+</dialog>
 
-    <!-- MENÜ İÇERİĞİ -->
-    <div class="menu-container">
-        
-        <!-- 1. TAŞ FIRIN BÖLÜMÜ -->
-        <div id="Firin" class="tab-content" style="display: block;">
-            <div class="menu-item ripple-element" style="animation-delay: 0.1s;">
-                <img src="lahmacun.jpg" alt="Lahmacun" class="item-img">
-                <div class="item-info"><h3>Lahmacun</h3></div><div class="item-price">80 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.2s;">
-                <img src="etliekmek.jpg" alt="Etliekmek" class="item-img">
-                <div class="item-info"><h3>Etliekmek</h3></div><div class="item-price">230 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.3s;">
-                <img src="mevlana.jpg" alt="Mevlana" class="item-img">
-                <div class="item-info"><h3>Mevlana</h3></div><div class="item-price">250 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.4s;">
-                <img src="peynirli.jpg" alt="Peynirli" class="item-img">
-                <div class="item-info"><h3>Peynirli</h3></div><div class="item-price">230 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.5s;">
-                <img src="bicakarasi.jpg" alt="Bıçakarası" class="item-img">
-                <div class="item-info"><h3>Bıçakarası</h3></div><div class="item-price">300 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.6s;">
-                <img src="kuflu-mevlana.jpg" alt="Küflü Mevlana" class="item-img">
-                <div class="item-info"><h3>Küflü Mevlana</h3></div><div class="item-price">250 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.7s;">
-                <img src="kuflu-peynir.jpg" alt="Küflü Peynir" class="item-img">
-                <div class="item-info"><h3>Küflü Peynir</h3></div><div class="item-price">230 ₺</div>
-            </div>
-            
-            <div class="ikram-title" style="animation-delay: 0.8s;">İkramlar</div>
-            <div class="ikram-grid">
-                <div class="ikram-badge" style="animation-delay: 0.9s;">Mevsim Salatası</div>
-                <div class="ikram-badge" style="animation-delay: 1.0s;">Maydanoz</div>
-                <div class="ikram-badge" style="animation-delay: 1.1s;">Acı Ezme</div>
-                <div class="ikram-badge" style="animation-delay: 1.2s;">Soğan Söğüş</div>
-                <div class="ikram-badge" style="animation-delay: 1.3s;">Biber Turşusu</div>
-            </div>
-        </div>
+<script>
+{
+// Ürün ve fiyatları buradan düzenleyin: [ad, fiyat, görsel, açıklama]
+const MENU = [
+  {id:"firin", name:"Taş Fırından", ikram:true, items:[
+    ["Lahmacun",80,"lahmacun.jpg"],["Etliekmek",230,"etliekmek.jpg"],["Mevlana",250,"mevlana.jpg"],
+    ["Peynirli",230,"peynirli.jpg"],["Bıçakarası",300,"bicakarasi.jpg"],["Küflü Mevlana",250,"kuflu-mevlana.jpg"],
+    ["Küflü Peynir",230,"kuflu-peynir.jpg"]]},
+  {id:"kebap", name:"Kebap & Izgaralar", ikram:true, items:[
+    ["Adana Kebap",400,"adana-kebap.jpg"],["İznik Köfte",350,"iznik-kofte.jpg"],["Kuzu Külbastı",550,"kuzu-kulbasti.jpg"],
+    ["Kuzu Şiş",550,"kuzu-sis.jpg"],["Kuzu Küşleme",550,"kuzu-kusleme.jpg"]]},
+  {id:"tavuk", name:"Tavuk Çeşitleri", ikram:true, items:[
+    ["Tavuk Pirzola",300,"tavuk-pirzola.jpg"],["Tavuk Kanat",350,"tavuk-kanat.jpg"],
+    ["Tavuk Biftek",300,"tavuk-biftek.jpg"],["Tavuk Şiş",300,"tavuk-sis.jpg"]]},
+  {id:"tatli", name:"Tatlılar", items:[
+    ["Fırın Sütlaç",100,"firin-sutlac.jpg"],["Burma Kadayıf",100,"burma-kadayif.jpg"]]},
+  {id:"icecek", name:"İçecekler", items:[
+    ["Kutu İçecekler",70,"kutu-icecekler.jpg","Coca-Cola, Fanta, Sprite"],
+    ["Şişe İçecekler",60,"sise-icecekler.jpg","Coca-Cola, Fanta, Sprite"],
+    ["Sarıyer İçecekleri",60,"sariyer-gazoz.jpg","Portakal, Cola"],
+    ["Fuse Tea Çeşitleri",70,"fuse-tea.jpg","Karpuz-Çilek, Şeftali, Mango-Ananas"],
+    ["Şalgam Suyu",50,"salgam.jpg","Acılı / Acısız"],
+    ["Ayran",30,"ayran.jpg"],["Su",10,"DevaLogo.jpg"]]}
+];
+const IKRAM = ["Mevsim Salatası","Maydanoz","Acı Ezme","Soğan Söğüş","Biber Turşusu"];
 
-        <!-- 2. KEBAP BÖLÜMÜ -->
-        <div id="Kebap" class="tab-content">
-            <div class="menu-item ripple-element" style="animation-delay: 0.1s;">
-                <img src="adana-kebap.jpg" alt="Adana Kebap" class="item-img">
-                <div class="item-info"><h3>Adana Kebap</h3></div><div class="item-price">400 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.2s;">
-                <img src="iznik-kofte.jpg" alt="İznik Köfte" class="item-img">
-                <div class="item-info"><h3>İznik Köfte</h3></div><div class="item-price">350 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.3s;">
-                <img src="kuzu-kulbasti.jpg" alt="Kuzu Külbastı" class="item-img">
-                <div class="item-info"><h3>Kuzu Külbastı</h3></div><div class="item-price">550 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.4s;">
-                <img src="kuzu-sis.jpg" alt="Kuzu Şiş" class="item-img">
-                <div class="item-info"><h3>Kuzu Şiş</h3></div><div class="item-price">550 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.5s;">
-                <img src="kuzu-kusleme.jpg" alt="Kuzu Küşleme" class="item-img">
-                <div class="item-info"><h3>Kuzu Küşleme</h3></div><div class="item-price">550 ₺</div>
-            </div>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl = n => n + " ₺";
+const all = [];
 
-            <div class="ikram-title" style="animation-delay: 0.6s;">İkramlar</div>
-            <div class="ikram-grid">
-                <div class="ikram-badge" style="animation-delay: 0.7s;">Mevsim Salatası</div>
-                <div class="ikram-badge" style="animation-delay: 0.8s;">Maydanoz</div>
-                <div class="ikram-badge" style="animation-delay: 0.9s;">Acı Ezme</div>
-                <div class="ikram-badge" style="animation-delay: 1.0s;">Soğan Söğüş</div>
-                <div class="ikram-badge" style="animation-delay: 1.1s;">Biber Turşusu</div>
-            </div>
-        </div>
+document.getElementById("menu").innerHTML = MENU.map(c =>
+  '<section class="cat" id="' + c.id + '"><div class="cat-h"><h2>' + esc(c.name) + '</h2><span>' + c.items.length + ' çeşit</span></div><div class="grid">' +
+  c.items.map(it => {
+    const i = all.push(it) - 1, [n, p, img, d] = it;
+    return '<button class="card" data-i="' + i + '"><div class="ph"><img src="' + esc(img) + '" alt="' + esc(n) + '" loading="lazy"></div>' +
+      '<h3>' + esc(n) + '</h3>' + (d ? '<p>' + esc(d) + '</p>' : '') + '<span class="pr">' + tl(p) + '</span></button>';
+  }).join("") + '</div>' +
+  (c.ikram ? '<div class="ikram"><b>İkramlar</b>' + IKRAM.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>' : '') + '</section>'
+).join("");
 
-        <!-- 3. TAVUK BÖLÜMÜ -->
-        <div id="Tavuk" class="tab-content">
-            <div class="menu-item ripple-element" style="animation-delay: 0.1s;">
-                <img src="tavuk-pirzola.jpg" alt="Tavuk Pirzola" class="item-img">
-                <div class="item-info"><h3>Tavuk Pirzola</h3></div><div class="item-price">300 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.2s;">
-                <img src="tavuk-kanat.jpg" alt="Tavuk Kanat" class="item-img">
-                <div class="item-info"><h3>Tavuk Kanat</h3></div><div class="item-price">350 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.3s;">
-                <img src="tavuk-biftek.jpg" alt="Tavuk Biftek" class="item-img">
-                <div class="item-info"><h3>Tavuk Biftek</h3></div><div class="item-price">300 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.4s;">
-                <img src="tavuk-sis.jpg" alt="Tavuk Şiş" class="item-img">
-                <div class="item-info"><h3>Tavuk Şiş</h3></div><div class="item-price">300 ₺</div>
-            </div>
+const chips = document.getElementById("chips");
+chips.innerHTML = MENU.map(c => '<a class="chip" href="#' + c.id + '" data-id="' + c.id + '">' + esc(c.name) + '</a>').join("");
+const setOn = id => chips.querySelectorAll(".chip").forEach(ch => {
+  const on = ch.dataset.id === id; ch.classList.toggle("on", on);
+  if (on) chips.scrollTo({left: ch.offsetLeft - chips.clientWidth / 2 + ch.clientWidth / 2, behavior: "smooth"});
+});
+setOn(MENU[0].id);
+const spy = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setOn(e.target.id)), {rootMargin: "-35% 0px -60% 0px"});
+document.querySelectorAll(".cat").forEach(s => spy.observe(s));
 
-            <div class="ikram-title" style="animation-delay: 0.5s;">İkramlar</div>
-            <div class="ikram-grid">
-                <div class="ikram-badge" style="animation-delay: 0.6s;">Mevsim Salatası</div>
-                <div class="ikram-badge" style="animation-delay: 0.7s;">Maydanoz</div>
-                <div class="ikram-badge" style="animation-delay: 0.8s;">Acı Ezme</div>
-                <div class="ikram-badge" style="animation-delay: 0.9s;">Soğan Söğüş</div>
-                <div class="ikram-badge" style="animation-delay: 1.0s;">Biber Turşusu</div>
-            </div>
-        </div>
-
-        <!-- 4. TATLILAR BÖLÜMÜ -->
-        <div id="Tatli" class="tab-content">
-            <div class="menu-item ripple-element" style="animation-delay: 0.1s;">
-                <img src="firin-sutlac.jpg" alt="Fırın Sütlaç" class="item-img">
-                <div class="item-info"><h3>Fırın Sütlaç</h3></div><div class="item-price">100 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.2s;">
-                <img src="burma-kadayif.jpg" alt="Burma Kadayıf" class="item-img">
-                <div class="item-info"><h3>Burma Kadayıf</h3></div><div class="item-price">100 ₺</div>
-            </div>
-        </div>
-
-        <!-- 5. İÇECEKLER BÖLÜMÜ -->
-        <div id="Icecek" class="tab-content">
-            <div class="menu-item ripple-element" style="animation-delay: 0.1s;">
-                <img src="kutu-icecekler.jpg" alt="Kutu İçecekler" class="item-img">
-                <div class="item-info"><h3>Kutu İçecekler</h3><p>Coca Cola, Fanta, Sprite</p></div><div class="item-price">70 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.2s;">
-                <img src="sise-icecekler.jpg" alt="Şişe İçecekler" class="item-img">
-                <div class="item-info"><h3>Şişe İçecekler</h3><p>Coca Cola, Fanta, Sprite</p></div><div class="item-price">60 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.3s;">
-                <img src="sariyer-gazoz.jpg" alt="Sarıyer İçecekleri" class="item-img">
-                <div class="item-info"><h3>Sarıyer İçecekleri</h3><p>Portakal, Cola</p></div><div class="item-price">60 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.4s;">
-                <img src="fuse-tea.jpg" alt="Fuse Tea Çeşitleri" class="item-img">
-                <div class="item-info"><h3>Fuse Tea Çeşitleri</h3><p>Karpuz-Çilek, Şeftali, Mango-Ananas</p></div><div class="item-price">70 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.5s;">
-                <img src="salgam.jpg" alt="Şalgam Suyu" class="item-img">
-                <div class="item-info"><h3>Şalgam Suyu</h3><p>Acılı / Acısız</p></div><div class="item-price">50 ₺</div>
-            </div>
-            <div class="menu-item ripple-element" style="animation-delay: 0.6s;">
-                <img src="ayran2.jpg" alt="Ayran" class="item-img">
-                <div class="item-info"><h3>Ayran</h3></div><div class="item-price">30 ₺</div>
-            </div>
-            
-            <div class="menu-item ripple-element" style="animation-delay: 0.7s;">
-                <div class="item-info"><h3>Su</h3></div><div class="item-price">10 ₺</div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- GELİŞTİRİCİ İMZASI (GÜNCELLENEN KISIM) -->
-    <a href="https://atakandemir.dev" target="_blank" class="developer-signature">
-        <!-- Dosya dizinindeki katana.jpg resmini çağırıyor -->
-        <img src="katana.jpg" alt="Katana Developer">
-    </a>
-
-    <!-- JAVASCRIPT KODLARI -->
-    <script>
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                splash.style.opacity = '0';
-                splash.style.visibility = 'hidden';
-            }, 1200); 
-        });
-
-        function kategoriAc(evt, kategoriAdi) {
-            let icerikler = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < icerikler.length; i++) {
-                icerikler[i].style.display = "none";
-            }
-            let butonlar = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < butonlar.length; i++) {
-                butonlar[i].className = butonlar[i].className.replace(" active", "");
-            }
-            let seciliKategori = document.getElementById(kategoriAdi);
-            seciliKategori.style.display = "block";
-            evt.currentTarget.className += " active";
-
-            let animasyonluOgeler = seciliKategori.querySelectorAll('.menu-item, .ikram-title, .ikram-badge');
-            animasyonluOgeler.forEach(oge => {
-                oge.style.animation = 'none';
-                oge.offsetHeight; 
-                oge.style.animation = null; 
-            });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function createRipple(event) {
-            const button = event.currentTarget;
-            const circle = document.createElement("span");
-            const diameter = Math.max(button.clientWidth, button.clientHeight);
-            const radius = diameter / 2;
-            const rect = button.getBoundingClientRect();
-            
-            const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-            const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-
-            circle.style.width = circle.style.height = `${diameter}px`;
-            circle.style.left = `${clientX - rect.left - radius}px`;
-            circle.style.top = `${clientY - rect.top - radius}px`;
-            circle.classList.add("ripple");
-
-            const ripple = button.querySelector('.ripple');
-            if (ripple) { ripple.remove(); }
-            button.appendChild(circle);
-        }
-
-        document.querySelectorAll('.ripple-element').forEach(btn => {
-            btn.addEventListener('click', createRipple);
-        });
-    </script>
-
+const dlg = document.getElementById("dlg");
+document.getElementById("menu").addEventListener("click", e => {
+  const b = e.target.closest(".card"); if (!b) return;
+  const [n, p, img, d] = all[+b.dataset.i];
+  const im = document.getElementById("d-img"); im.src = img; im.alt = n;
+  document.getElementById("d-name").textContent = n;
+  document.getElementById("d-pr").textContent = tl(p);
+  const ds = document.getElementById("d-desc"); ds.textContent = d || ""; ds.hidden = !d;
+  dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+});
+const close = () => dlg.close ? dlg.close() : dlg.removeAttribute("open");
+document.getElementById("d-x").addEventListener("click", close);
+dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+}
+</script>
 </body>
 </html>
